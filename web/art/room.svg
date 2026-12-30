@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 430">
+ <defs>
+ <linearGradient id="wall" x2=".86" y2=".5"><stop stop-color="#8b5054"/><stop offset=".65" stop-color="#dc8d65"/><stop offset="1" stop-color="#ffa972"/></linearGradient>
+ <linearGradient id="sun" x2=".3" y2="1"><stop stop-color="#ffd293"/><stop offset=".6" stop-color="#ffefd0"/><stop offset="1" stop-color="#ffad76"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#bc634b"/><stop offset="1" stop-color="#572e3c"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+ <g id="chair"><path fill="#583039" d="M6 54l2 97h7l4-97h62l7 97h6L91 52z"/>
+ <path fill="url(#wood)" stroke="#522e33" stroke-width="4" d="M1 60V21C1-5 95-8 95 21v39c-34-8-59-8-94 0z"/>
+ <path stroke="#ffbf7f" stroke-width="3" d="M0 24C2-5 95-5 95 24" fill="none"/></g>
+ <g id="arch"><path fill="#a05142" d="M-18 260V114a96 96 0 0 1 192 0v146z"/><path fill="url(#sun)" d="M0 260V114a87 87 0 0 1 174 0v146z"/>
+ <path fill="#ffa96e" d="M0 235l51-29 45 12 78-41v83H0"/><path fill="#c87c5d" d="M0 236l36-8 60 11 78-16v37H0"/>
+ <path stroke="#cc7050" stroke-width="6" d="M86 23v237M0 113h174"/><path stroke="#ffe6ba" stroke-width="7" d="M-19 260h196"/></g>
+ </defs>
+ <path fill="url(#wall)" d="M0 0h700v430H0z"/>
+ <path fill="#ffc083" opacity=".5" d="M290 86L0 206v126l332-122zm0-29L0 169v22L334 71z"/>
+ <use href="#arch" x="243" y="-12"/><use href="#arch" x="491" y="-12"/>
+ <path fill="#9c5949" d="M0 314h700v116H0z"/>
+ <path fill="#ffc28a" d="M224 314h112L0 425V395zM470 314h161L310 430H160z"/>
+ <g transform="translate(110 89) rotate(-3)"><path fill="#754244" d="M54 73l-45 174h7L61 91l57 145h6L62 71z"/><path fill="#ffd29f" stroke="#804644" stroke-width="6" d="M1 2h119v133H1z"/><path d="M25 26h57M29 102l22-27 17 6 26-27" fill="none" stroke="#b86c55" stroke-width="5"/></g>
+ <g transform="translate(352 154)">
+ <path stroke="#61333c" stroke-width="5" d="M46 36l26-17m-27 15v166"/><rect x="59" y="18" width="35" height="12" rx="6" transform="rotate(-26 59 18)" fill="#482a36"/><path d="M0 78h98l-12 16H9zM13 98h69l-5 111H21z" fill="#803d36"/><path fill="#bf6947" d="M82 97h9l-5 112h-9z"/>
+ </g>
+ <g fill="#624442"><path d="M680 280q-21-116-75-146 12 97 75 146M678 237q-34-85 22-150v87zM683 254q-54-17-101-49 15 54 101 49M675 278q-43 0-88 10 45 20 88-10M676 263q-7-71 24-66v33z"/><path stroke="#624442" stroke-width="5" d="M674 228v105"/></g>
+ <path fill="#6f3538" d="M640 290h60v71h-40z"/>
+ <g><use href="#chair" x="20" y="255"/><use href="#chair" x="135" y="255"/><use href="#chair" x="250" y="255"/><use href="#chair" x="455" y="255"/><use href="#chair" x="570" y="255"/></g>
+ <g transform="translate(-60 302) scale(1.28)"><use href="#chair"/><use href="#chair" x="111"/><use href="#chair" x="222"/><use href="#chair" x="415"/><use href="#chair" x="526"/></g>
+ <g transform="translate(-160 366) scale(1.65)"><use href="#chair" x="70"/><use href="#chair" x="180"/><use href="#chair" x="389"/></g>
+ <path d="M0 0h700v430H0z" filter="url(#grain)" opacity=".12"/>
+</svg>

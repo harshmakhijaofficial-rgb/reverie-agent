@@ -1,0 +1,17 @@
+{
+  "name": "reverie-agent",
+  "version": "1.0.0",
+  "description": "Turn a goal into a narrated visualisation, a question and one small action. Runs offline, in a chat, or with a local model.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test",
+    "mcp": "node tools/mcp.mjs",
+    "story": "node tools/story.mjs",
+    "bundle": "node tools/bundle.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
