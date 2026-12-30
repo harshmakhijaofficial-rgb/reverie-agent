@@ -1,8 +1,28 @@
 # Reverie
 
-Turn a goal into a one-minute story, then choose something you can do today. Use your own AI agent to write the scene or open the free offline player. No Reverie account, API key or subscription is required.
+Turn a goal into a one-minute story, then choose something you can do today. Use your own AI agent to write the scene or open the free offline player. Offline mode needs no account or key. Connect your own models and agents when you want them.
 
-**[Download the skill](https://raw.githubusercontent.com/harshmakhijaofficial-rgb/reverie-agent/main/downloads/reverie.zip)** · [Read the prompt](skills/reverie/SKILL.md) · [Get the full project](https://github.com/harshmakhijaofficial-rgb/reverie-agent/archive/refs/heads/main.zip) · [MCP and Ollama setup](docs/agents.md)
+**[Desktop dashboard](docs/dashboard.md)** · [Download the skill](https://raw.githubusercontent.com/harshmakhijaofficial-rgb/reverie-agent/main/downloads/reverie.zip) · [Read the prompt](skills/reverie/SKILL.md) · [Get the full project](https://github.com/harshmakhijaofficial-rgb/reverie-agent/archive/refs/heads/main.zip) · [MCP and Ollama setup](docs/agents.md)
+
+## Open the desktop dashboard
+
+**Windows** — [Download and extract the project](https://github.com/harshmakhijaofficial-rgb/reverie-agent/archive/refs/heads/main.zip), install [Node.js 22 or newer](https://nodejs.org/) and double-click `Start-Reverie.cmd`.
+
+**Any desktop** — From a terminal in the extracted project, run `npm run dashboard` and open [127.0.0.1:4173/dashboard](http://127.0.0.1:4173/dashboard). No `npm install` is needed.
+
+![The desktop writer selection screen with an example Ollama connection](docs/dashboard.jpg)
+
+*Example dashboard with simulated providers. The available connections depend on your computer.*
+
+| Choose | What you need |
+| --- | --- |
+| Offline | Built-in templates. Everything runs in the browser. |
+| Ollama | A local Ollama service with an installed model. Pick a model from the list. |
+| Codex | The Codex CLI signed in on your computer. |
+| Claude Code | The Claude Code CLI signed in on your computer. |
+| Custom server | An OpenAI-compatible Chat Completions base URL, a model ID and any required API key. Use **Find models** to look up IDs. |
+
+The dashboard starts offline. You decide which provider receives a story. Online providers may have usage limits or charges. Run `npm run ollama` for a dashboard with local agent commands disabled. For a spare computer, use the [Docker Compose setup](docs/dashboard.md#docker-compose-with-ollama).
 
 <p align="center">
   <img src="docs/home.jpg" alt="Reverie home with a goal field and two narrated stories" width="30%">
@@ -61,7 +81,7 @@ Open **`dist/Reverie.html`** for a single portable file with the recordings, fon
 
 The browser keeps stories, favourites, check-ins and journal entries in local storage when available. Data is unencrypted and limited to the current browser profile and origin. Changing browsers, ports or file locations can give you a different library. Private browsing and some file viewers may discard changes. **Settings → Download my data** saves a readable JSON copy. **Clear local data** removes this profile’s Reverie data. You can re-import individual story files through **Write or paste**.
 
-The app includes no analytics, ads, cloud sync or remote fonts. Optional Ollama receives the current story request. The MCP tools cannot read the journal. A visualisation is an imagined possibility. It makes no prediction about what will happen.
+The app includes no analytics, ads, cloud sync or remote fonts. The selected writer receives only the current story request. Custom keys are kept in tab memory and excluded from exports. The MCP tools cannot read the journal. A visualisation is an imagined possibility. It makes no prediction about what will happen.
 
 ## Development and credits
 

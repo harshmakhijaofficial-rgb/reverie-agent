@@ -4,6 +4,12 @@ When someone asks to try Reverie or shares a goal for a story, read [the self-co
 
 When asked to set up the app or agent tools, pick the relevant route in [the README](README.md). If the agent cannot use files or tools, give the user the story in chat. Offer raw player JSON on request. Never claim an install or playback without verifying it.
 
+## Desktop dashboard
+
+When asked for the local dashboard, run `npm run dashboard` in this checkout with Node 22 or newer, then share the printed loopback URL. Keep the server running while the user is testing. Use `npm run ollama` when the user wants self-hosted models without launching local CLIs. The [dashboard guide](docs/dashboard.md) covers Windows, Docker Compose, custom servers, Codex and Claude Code.
+
+Let the user choose their writer. Check executable discovery separately from sign-in and live generation. Never paste credentials into chat, commit them or forward a private goal as part of an automatic connection check.
+
 ## Development
 
 - Keep user goals, exports, journal entries and credentials out of Git. Use fictional examples for testing.

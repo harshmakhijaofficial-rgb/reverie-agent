@@ -59,7 +59,7 @@ async function processRequest(line) {
         ? params.protocolVersion
         : protocols[0],
       capabilities: { tools: {} },
-      serverInfo: { name: 'reverie-agent', version: '1.0.0' },
+      serverInfo: { name: 'reverie-agent', version: '1.1.0' },
     });
   }
   if (!ready) return fail(id, -32002, 'Initialize first');

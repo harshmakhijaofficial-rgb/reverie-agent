@@ -59,6 +59,11 @@
     },
   ].map((s) => ({ ...s, text: s.lines.map((row) => row[1]).join('\n\n') }));
   const paths = {
+    dashboard: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    machine: 'M3 4h18v12H3zM8 20h8M12 16v4',
+    terminal: 'M3 4h18v16H3zM7 9l3 3-3 3m6 0h4',
+    rays: 'M12 2v20M2 12h20M5 5l14 14M5 19 19 5M8 3l8 18M3 16l18-8M3 8l18 8M8 21l8-18',
+    network: 'M3 3h18v7H3zM3 14h18v7H3zM7 6.5h1m-1 11h1',
     home: 'M3 10 12 3 21 10v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
     stories: 'M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1V5m9 1v14',
     practice: 'M12 20c-6-4-5-11 0-17 5 6 6 13 0 17Zm0 0Q2 20 2 9l6 3m4 8q10 0 10-11l-6 3',
@@ -141,10 +146,19 @@
     notesFilter = 'All',
     current,
     returnPage = 'home',
-    toastTimer,
-    ollama = false;
+    toastTimer;
   const modal = $('modal');
   const main = $('main');
+  const desk = window.reverieDesk?.({
+    esc,
+    icon,
+    button,
+    toast,
+    writer,
+    paste,
+    render: () => draw(),
+  });
+  if (desk && location.pathname === '/dashboard') page = 'dashboard';
   const all = () => [...data.stories, ...samples];
   const liked = (id) => data.likes.includes(id);
   const cardDuration = (s) => s.seconds || E.segments(s.text).seconds;
@@ -217,6 +231,7 @@
       stories: 'Stories',
       practice: 'Practice',
       journal: 'Journal',
+      ...(desk ? { dashboard: 'Dashboard' } : {}),
     })
       .map(
         ([id, t]) =>
@@ -226,7 +241,10 @@
     $('actions').innerHTML =
       ib('saved', 'Saved stories', 'heart', '', page === 'stories' && filter === 'Saved') +
       ib('settings', 'Settings', 'settings');
-    main.innerHTML = { home, stories: library, practice, journal, player }[page]();
+    main.innerHTML = { home, stories: library, practice, journal, player, dashboard: desk?.view }[
+      page
+    ]();
+    if (page === 'dashboard') desk.mount();
     if (top) {
       main.focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -239,7 +257,7 @@
     draw(true);
   }
 
-  function writer(prefill = '') {
+  function writer(prefill = '', draft) {
     dialog(
       'Create your story',
       form(
@@ -254,10 +272,17 @@
    <label>What do you notice?<input name="detail" maxlength="160" placeholder="The smell of the first rain"></label>
    <label>Version<select name="variant">${opts({ 0: 'First scene', 1: 'Another angle' })}</select></label>
    </div></details>
-   ${ollama ? '<label>Writer<select name="writer"><option value="offline">Built-in templates</option><option value="ollama">Local Ollama</option></select></label><p class="help">Choosing Ollama sends the details above to the configured local model.</p>' : '<p class="help">Uses built-in story templates. To bring a story from your AI agent, choose Write or paste in Stories.</p>'}`,
+   ${desk ? desk.writerChoice() : '<p class="help">Uses built-in story templates. To bring a story from your AI agent, choose Write or paste in Stories.</p>'}`,
         icon('spark') + 'Create story',
       ),
     );
+    if (draft) {
+      for (const [key, value] of Object.entries(draft)) {
+        const field = $('write').elements.namedItem(key);
+        if (field) field.value = value;
+      }
+    }
+    if (desk && !desk.canUse()) $('write').querySelector('[type=submit]').disabled = true;
   }
   function addStory(value, theme = 'open', id) {
     const story = {
@@ -572,6 +597,15 @@
     if (!b) return;
     const { do: action, id } = b.dataset;
     switch (action) {
+      case 'change-writer':
+        if (desk) {
+          desk.hold(Object.fromEntries(new FormData($('write'))));
+          go('dashboard');
+        }
+        break;
+      case 'dashboard':
+        if (desk) go('dashboard');
+        break;
       case 'home':
       case 'journal':
       case 'practice':
@@ -610,6 +644,7 @@
           storeOK = true;
           $('notice').hidden = true;
         } catch {}
+        desk?.reset();
         data = fresh();
         go('home');
         toast('Session cleared.');
@@ -758,29 +793,29 @@
           writer(v.goal.trim());
           break;
         case 'write': {
-          const { writer: source, ...draft } = v;
-          const d = E.normalise({ ...draft, variant: Number(v.variant) });
-          if (source === 'ollama') {
-            const btn = f.querySelector('button[type=submit]');
-            const original = btn.innerHTML;
-            btn.disabled = true;
-            btn.textContent = 'Writing…';
-            writing = new AbortController();
-            try {
-              const res = await fetch('/api/story', {
-                method: 'POST',
-                body: JSON.stringify(d),
-                headers: { 'Content-Type': 'application/json' },
-                signal: writing.signal,
-              });
-              const story = await res.json();
-              if (!res.ok) throw Error(story.error || 'The local model is unavailable.');
-              if (f.isConnected && modal.open) addStory(story, d.theme);
-            } finally {
-              btn.disabled = false;
-              btn.innerHTML = original;
-            }
-          } else addStory(E.compose(d), d.theme);
+          const d = E.normalise({ ...v, variant: Number(v.variant) });
+          if (!desk) {
+            addStory(E.compose(d), d.theme);
+            break;
+          }
+          const btn = f.querySelector('button[type=submit]');
+          if (btn.disabled) break;
+          const original = btn.innerHTML;
+          btn.disabled = true;
+          btn.textContent = 'Writing…';
+          const action = f.querySelector('[data-do=change-writer]');
+          if (action) action.disabled = true;
+          const task = new AbortController();
+          writing = task;
+          try {
+            const story = await desk.generate(d, task.signal);
+            if (f.isConnected && modal.open && !task.signal.aborted) addStory(story, d.theme);
+          } finally {
+            if (writing === task) writing = undefined;
+            btn.disabled = false;
+            btn.innerHTML = original;
+            if (action) action.disabled = false;
+          }
           break;
         }
         case 'import': {
@@ -853,13 +888,6 @@
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && page === 'practice' && !modal.open) draw();
   });
-  if (location.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
-    fetch('/api/status')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((result) => {
-        ollama = result?.ollama === true;
-      })
-      .catch(() => {});
-  }
   draw();
+  desk?.scan();
 })();

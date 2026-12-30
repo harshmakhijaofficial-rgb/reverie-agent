@@ -5,3 +5,4 @@
 *.webp binary
 *.zip binary
 *.jpg binary
+*.cmd -text whitespace=cr-at-eol

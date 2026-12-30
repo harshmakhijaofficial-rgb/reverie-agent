@@ -1,12 +1,14 @@
 # Agent and local model setup
 
+For a visual writer switcher, open [the desktop dashboard](dashboard.md). It includes Ollama, Codex, Claude Code and compatible custom servers.
+
 ## Choose how to write a scene
 
 | Route | Writer | Needs a server? |
 | --- | --- | --- |
 | [Chat skill](../skills/reverie/SKILL.md) | Your current agent | No extra service |
 | Browser, CLI or MCP with default settings | Local English templates | Only the optional MCP process |
-| Browser with **Local Ollama** selected | Your installed model | Local app server and Ollama |
+| Dashboard with **Ollama** selected | Your installed model | Local app server and Ollama |
 | CLI or MCP with `REVERIE_MODEL` set | Your installed model | Ollama |
 
 All routes use the same story format. Only the browser stores journal entries and plays audio. Your agent may retain its own chat history.
@@ -123,7 +125,7 @@ macOS or Linux
 REVERIE_MODEL="YOUR_MODEL_TAG" npm start
 ```
 
-Open [the local app](http://127.0.0.1:4173), start a story and select **Local Ollama** under **Writer**. The browser keeps built-in templates as its initial selection. A file opened by double-clicking always uses the offline writer.
+Open [the dashboard](http://127.0.0.1:4173/dashboard) and choose **Ollama**. The model named by `REVERIE_MODEL` is preselected when its exact tag appears in the installed list. The browser starts with offline templates until you choose another writer. A file opened by double-clicking always uses the offline writer.
 
 The CLI and MCP server use Ollama when their process receives `REVERIE_MODEL`. In a JSON MCP configuration, add `"env": {"REVERIE_MODEL": "YOUR_MODEL_TAG"}` next to `"args"`. Remove that variable and restart the process to return to templates.
 
